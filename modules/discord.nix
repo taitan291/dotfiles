@@ -3,15 +3,12 @@
     discord
   ];
 
-  # wayland.windowManager.hyprland.settings = {
-  #   windowrulev2 = [
-  #     "workspace 11, class:^(Discord|discord)$"
-  #   ];
-  # };
-
-  xdg.configFile."discord/settings.json".text = ''
-    {
-      "SKIP_HOST_UPDATE": true
-    }
-  '';
+  xdg.configFile."discord/settings.json" = {
+    force = true;
+    text = ''
+      {
+        "SKIP_HOST_UPDATE": true
+      }
+    '';
+  };
 }

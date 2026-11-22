@@ -25,8 +25,12 @@
           # rust-analyzer
           rust_analyzer = {
             enable = true;
-            installCargo = true;
-            installRustc = true;
+            installCargo = false;
+            installRustc = false;
+            settings = {
+              procMacro.ignored.leptos_macro = ["server"];
+              cargo.features = ["csr"];
+            };
           };
 
           emmet_ls = {

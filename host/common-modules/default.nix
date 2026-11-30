@@ -16,5 +16,6 @@
     ./battery.nix
     ./overlays.nix
     ./graphics.nix
+    ./networking.nix
   ];
 }

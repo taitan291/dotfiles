@@ -10,7 +10,7 @@
         flake_path="/home/taitan/.config/nixos/.#${host}"
       fi
 
-      sudo nixos-rebuild "$action" --flake "$flake_path"
+      nixos-rebuild "$action" --flake "$flake_path" --sudo
     }
   '';
 in {

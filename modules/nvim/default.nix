@@ -5,6 +5,9 @@
     viAlias = true;
     vimAlias = true;
     nixpkgs.source = pkgs.path;
+    # nixos-unstable (27.05) と nixvim main (26.11) の不一致警告を無効化
+    # TODO: nixvim の release が 27.05 に上がったら削除する
+    version.enableNixpkgsReleaseCheck = false;
     filetype = {
       extension = {
         svelte = "svelte";

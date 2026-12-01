@@ -12,17 +12,13 @@ hl.monitor({
 	scale = 1,
 })
 
--- -- Sunshine用の仮想ディスプレイ(物理画面の拡張)
--- hl.monitor({
--- 	output = "HEADLESS-1",
--- 	mode = "1770x1230@60",
--- 	position = "auto-right",
--- 	scale = 1,
--- })
---
--- hl.on("hyprland.start", function()
--- 	hl.exec_cmd("hyprctl output create headless HEADLESS-1")
--- end)
+-- Sunshine用の仮想ディスプレイ。sunshine-toggle が ON の時だけ作る(サブ画面扱い)
+hl.monitor({
+	output = "HEADLESS-1",
+	mode = "1770x1230@60",
+	position = "auto-right",
+	scale = 1,
+})
 
 hl.config({
 	xwayland = {

@@ -13,5 +13,5 @@ zstyle ':completion:*' cache-path "$XDG_CACHE_HOME/zsh/zcompcache"
 bindkey -M menuselect '^g' undo
 
 ns() {
-  nix shell "$@" -c zsh
+	nix shell "$@" -c zsh
 }

@@ -53,11 +53,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     uindows-themes = {
-      url = "git+https://github.com/taitan291/UindowsOS-themes.git";
+      url = "git+ssh://git@github.com/taitan291/UindowsOS-themes.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     assistant-ui = {
-      url = "git+https://github.com/taitan291/assistant-ui.git";
+      url = "git+ssh://git@github.com/taitan291/assistant-ui.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

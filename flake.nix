@@ -15,14 +15,12 @@
     hyprland = {
       url = "github:hyprwm/Hyprland";
     };
-    # hypr-plugins = {
-    #   url = "github:hyprwm/hyprland-plugins";
-    #   inputs.hyprland.follows = "hyprland";
-    # };
-    # Hyprspace = {
-    #   url = "github:KZDKM/Hyprspace";
-    #   inputs.hyprland.follows = "hyprland";
-    # };
+    # hyprexpo: Hyprland git 版に追従する hyprland-git ブランチを使う。
+    # プラグインは compositor と同じ Hyprland でビルドしないと ABI が合わないので follows させる
+    hyprexpo = {
+      url = "github:sandwichfarm/hyprexpo/hyprland-git";
+      inputs.hyprland.follows = "hyprland";
+    };
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";

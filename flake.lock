@@ -49,11 +49,11 @@
         "rev": "de0eeb6fe73ff22377f9ab4e9f7c8fc8c51f8761",
         "revCount": 21,
         "type": "git",
-        "url": "https://github.com/taitan291/assistant-ui.git"
+        "url": "ssh://git@github.com/taitan291/assistant-ui.git"
       },
       "original": {
         "type": "git",
-        "url": "https://github.com/taitan291/assistant-ui.git"
+        "url": "ssh://git@github.com/taitan291/assistant-ui.git"
       }
     },
     "elisp-helpers": {
@@ -493,6 +493,32 @@
       "original": {
         "owner": "hyprwm",
         "repo": "hyprcursor",
+        "type": "github"
+      }
+    },
+    "hyprexpo": {
+      "inputs": {
+        "hyprland": [
+          "hyprland"
+        ],
+        "nixpkgs": [
+          "hyprexpo",
+          "hyprland",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796141693,
+        "narHash": "sha256-VKSIMg8IwV9ItS0efMKIlTXILWr8sYeY4afJe8mw1eQ=",
+        "owner": "sandwichfarm",
+        "repo": "hyprexpo",
+        "rev": "fcf89370e20cc0ef30b7b2e859738ec45a876cf3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sandwichfarm",
+        "ref": "hyprland-git",
+        "repo": "hyprexpo",
         "type": "github"
       }
     },
@@ -1015,6 +1041,7 @@
         "git-hooks-nix": "git-hooks-nix_2",
         "gnu-elpa": "gnu-elpa",
         "home-manager": "home-manager",
+        "hyprexpo": "hyprexpo",
         "hyprland": "hyprland",
         "melpa": "melpa",
         "nixos-wsl": "nixos-wsl",
@@ -1217,11 +1244,11 @@
         "rev": "4a2d055832136e57b9484dcc542eff74a9bd3277",
         "revCount": 45,
         "type": "git",
-        "url": "https://github.com/taitan291/UindowsOS-themes.git"
+        "url": "ssh://git@github.com/taitan291/UindowsOS-themes.git"
       },
       "original": {
         "type": "git",
-        "url": "https://github.com/taitan291/UindowsOS-themes.git"
+        "url": "ssh://git@github.com/taitan291/UindowsOS-themes.git"
       }
     },
     "xdph": {

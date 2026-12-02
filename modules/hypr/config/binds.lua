@@ -22,9 +22,6 @@ hl.bind("SUPER + L", hl.dsp.focus({ direction = "right" }))
 hl.bind("SUPER + K", hl.dsp.focus({ direction = "up" }))
 hl.bind("SUPER + J", hl.dsp.focus({ direction = "down" }))
 
--- workspaceのショートカット
--- モニタ割り当て (desktop/laptop共通: 1~10: main / 11~20: sub / 21: main(Discord) / 22: sub(Discord))
--- laptop で sunshine-toggle が ON の間は sub = HEADLESS-1
 local f = io.open("/etc/hostname")
 local host = f and f:read("*l") or ""
 if f then

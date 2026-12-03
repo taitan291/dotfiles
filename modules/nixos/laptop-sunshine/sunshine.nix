@@ -6,7 +6,7 @@
 }: let
   # Sunshine は普段は止めておき、sunshine-toggle (Super+G) で使う時だけ
   #   仮想ディスプレイ HEADLESS-1 作成 → サブ用WS(11~20, 22)をそこへ → ポートを開ける → sunshine 起動
-  # を行う。OFF で全部元に戻す。使い方は sunshine.md
+  # を行う。OFF で全部元に戻す。使い方は README.md の「Sunshine (laptop)」
   headless = "HEADLESS-1";
 
   # Moonlight の接続に使うポート (ベース 47989 からのオフセット)。

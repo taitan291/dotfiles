@@ -6,17 +6,15 @@
   ];
 
   nixpkgs.overlays = [
-    (import ./modules/overlays.nix)
+    (import ../../modules/nixos/laptop-overlays.nix)
   ];
 
   imports = [
     ./hardware-configuration.nix
-    ../common-modules
-    ../../modules/steam
-    # ./modules/fingerprint.nix
-    ./modules/sunshine.nix
-    # nixpkgs版はavahiの廃止済みオプションを使うので差し替え
-    ./modules/sunshine-module.nix
+    ../../modules/nixos
+    ../../modules/nixos/steam.nix
+    ../../modules/nixos/laptop-sunshine/sunshine.nix
+    ../../modules/nixos/laptop-sunshine/sunshine-module.nix
   ];
   disabledModules = ["services/networking/sunshine.nix"];
 }

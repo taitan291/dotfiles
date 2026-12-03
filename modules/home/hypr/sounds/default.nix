@@ -3,7 +3,7 @@
 
   wayland.windowManager.hyprland = {
     extraConfig = ''
-      ${builtins.readFile ./config/sounds.lua}
+      ${builtins.readFile ./config.lua}
     '';
   };
 }

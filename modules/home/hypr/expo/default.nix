@@ -16,7 +16,7 @@ in {
         type = "plugin",
         mode = "allow",
       })
-      ${builtins.readFile ./config/expo.lua}
+      ${builtins.readFile ./config.lua}
     '';
   };
 }

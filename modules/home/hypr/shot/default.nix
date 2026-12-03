@@ -8,7 +8,7 @@
     builtins.replaceStrings
     ["@SCREENSHOT_DIR@"]
     ["${config.home.homeDirectory}/Pictures/Screenshots"]
-    (builtins.readFile ./config/shot.lua);
+    (builtins.readFile ./config.lua);
 in {
   home = {
     file = {

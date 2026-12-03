@@ -11,12 +11,12 @@
     package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
     portalPackage = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
     extraConfig = ''
-      ${builtins.readFile ./config/settings.lua}
-      ${builtins.readFile ./config/monitor.lua}
-      ${builtins.readFile ./config/inputs.lua}
-      ${builtins.readFile ./config/binds.lua}
-      ${builtins.readFile ./config/layouts.lua}
-      ${builtins.readFile ./config/animetions.lua}
+      ${builtins.readFile ./settings.lua}
+      ${builtins.readFile ./monitor.lua}
+      ${builtins.readFile ./inputs.lua}
+      ${builtins.readFile ./binds.lua}
+      ${builtins.readFile ./layouts.lua}
+      ${builtins.readFile ./animetions.lua}
     '';
   };
 }

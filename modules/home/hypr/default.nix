@@ -11,11 +11,11 @@
   };
 
   imports = [
-    ./shot.nix
-    ./land.nix
-    ./expo.nix
+    ./shot
+    ./land
+    ./expo
     ./cursor.nix
     ./lock.nix
-    ./sounds.nix
+    ./sounds
   ];
 }

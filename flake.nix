@@ -15,8 +15,6 @@
     hyprland = {
       url = "github:hyprwm/Hyprland";
     };
-    # hyprexpo: Hyprland git 版に追従する hyprland-git ブランチを使う。
-    # プラグインは compositor と同じ Hyprland でビルドしないと ABI が合わないので follows させる
     hyprexpo = {
       url = "github:sandwichfarm/hyprexpo/hyprland-git";
       inputs.hyprland.follows = "hyprland";
@@ -93,9 +91,8 @@
         };
         formatter = config.treefmt.build.wrapper;
 
-        # nix run .#lock / .#update で modules/emacs/lock を更新する
-        apps = (import ./modules/emacs/env.nix {inherit pkgs inputs;}).makeApps {
-          lockDirName = "modules/emacs/lock";
+        apps = (import ./modules/home/emacs/env.nix {inherit pkgs inputs;}).makeApps {
+          lockDirName = "modules/home/emacs/lock";
         };
 
         pre-commit.settings = {
@@ -138,7 +135,7 @@
           desktop = Host "desktop";
           wsl = Host "wsl";
         };
-        homeModules.nvim = import ./modules/nvim/default.nix;
+        homeModules.nvim = import ./modules/home/nvim/default.nix;
       };
     };
 }

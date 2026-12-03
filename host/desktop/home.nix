@@ -1,3 +1,3 @@
 {
-  imports = [../../modules/path.nix];
+  imports = [../../modules/home/path.nix];
 }

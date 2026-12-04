@@ -1,4 +1,6 @@
-{
+{...}: let
+  system = ../../modules/system;
+in {
   networking.hostName = "laptop";
   boot.kernelParams = [
     "i915.force_probe=!7d55"
@@ -11,10 +13,11 @@
 
   imports = [
     ./hardware-configuration.nix
-    ../../modules/system
-    ../../modules/system/steam.nix
-    ../../modules/system/laptop-sunshine/sunshine.nix
-    ../../modules/system/laptop-sunshine/sunshine-module.nix
+
+    (system + "/")
+    (system + "/steam.nix")
+    (system + "/laptop-sunshine/sunshine.nix")
+    (system + "/laptop-sunshine/sunshine-module.nix")
   ];
   disabledModules = ["services/networking/sunshine.nix"];
 }

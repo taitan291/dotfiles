@@ -1,10 +1,13 @@
-{
+{...}: let
+  system = ../../modules/system;
+in {
   networking.hostName = "desktop";
 
   imports = [
     ./hardware-configuration.nix
-    ../../modules/system
-    ../../modules/system/desktop-nvidia.nix
-    ../../modules/system/steam.nix
+
+    (system + "/")
+    (system + "/desktop-nvidia.nix")
+    (system + "/steam.nix")
   ];
 }

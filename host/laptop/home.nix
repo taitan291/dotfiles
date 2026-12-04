@@ -1,6 +1,8 @@
-{
+{...}: let
+  home = ../../modules/home;
+in {
   imports = [
-    ../../modules/home/path.nix
-    ../../modules/home/sunshine.nix
+    (home + "/path.nix")
+    (home + "/sunshine.nix")
   ];
 }

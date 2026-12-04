@@ -1,3 +1,7 @@
-{
-  imports = [../../modules/home/path.nix];
+{...}: let
+  home = ../../modules/home;
+in {
+  imports = [
+    (home + "/path.nix")
+  ];
 }

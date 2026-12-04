@@ -1,12 +1,12 @@
 {inputs, ...}: let
-  common = ../../modules/system;
+  system = ../../modules/system;
 in {
   imports = [
-    (common + "/wsl.nix")
-    (common + "/system.nix")
-    (common + "/users.nix")
-    (common + "/environment.nix")
-    (common + "/nix.nix")
-    (common + "/overlays.nix")
+    (system + "/wsl.nix")
+    (system + "/system.nix")
+    (system + "/users.nix")
+    (system + "/environment.nix")
+    (system + "/nix.nix")
+    (system + "/overlays.nix")
   ];
 }

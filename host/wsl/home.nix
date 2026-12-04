@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{pkgs, ...}: let
+  home = ../../modules/home;
+in {
   home.sessionVariables.BROWSER = "brave";
-  imports = [../../modules/home/common.nix];
+  imports = [
+    (home + "/common.nix")
+  ];
 }

@@ -1,5 +1,5 @@
 {inputs, ...}: let
-  common = ../../modules/nixos;
+  common = ../../modules/system;
 in {
   imports = [
     (common + "/wsl.nix")

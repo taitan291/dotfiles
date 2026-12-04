@@ -3,8 +3,8 @@
 
   imports = [
     ./hardware-configuration.nix
-    ../../modules/nixos
-    ../../modules/nixos/desktop-nvidia.nix
-    ../../modules/nixos/steam.nix
+    ../../modules/system
+    ../../modules/system/desktop-nvidia.nix
+    ../../modules/system/steam.nix
   ];
 }

@@ -18,10 +18,10 @@
       ${builtins.readFile ./layouts.lua}
       ${builtins.readFile ./animetions.lua}
       ${ if host == "laptop" then ''
-       ${builtins.readFile ./monitor.lua}
+       ${builtins.readFile ./monitor-laptop.lua}
       ''
-      else if host == "desktiop" then ''
-       ${builtins.readFile ./monitor.lua}
+      else if host == "desktop" then ''
+       ${builtins.readFile ./monitor-desktop.lua}
       ''
       else ""
       }

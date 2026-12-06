@@ -10,7 +10,6 @@ hl.bind("SUPER + B", hl.dsp.exec_cmd("brave"))
 hl.bind("SUPER + SHIFT + B", hl.dsp.exec_cmd("firefox"))
 hl.bind("SUPER + M", hl.dsp.exec_cmd("missioncenter"))
 hl.bind("SUPER + X", hl.dsp.exec_cmd("wlogout"))
-hl.bind("SUPER + SHIFT + J", hl.dsp.layout("togglesplit"))
 -- スタートメニュー（長押しで表示 / 短押しでトグル）
 hl.bind("SUPER + U", hl.dsp.global("uindows:startmenu-hold"))
 
@@ -21,6 +20,11 @@ hl.bind("SUPER + H", hl.dsp.focus({ direction = "left" }))
 hl.bind("SUPER + L", hl.dsp.focus({ direction = "right" }))
 hl.bind("SUPER + K", hl.dsp.focus({ direction = "up" }))
 hl.bind("SUPER + J", hl.dsp.focus({ direction = "down" }))
+-- 現在のワークスペースを隣のモニターへ移動
+hl.bind("SUPER + SHIFT + H", hl.dsp.workspace.move({ monitor = "l" }))
+hl.bind("SUPER + SHIFT + L", hl.dsp.workspace.move({ monitor = "r" }))
+hl.bind("SUPER + SHIFT + K", hl.dsp.workspace.move({ monitor = "u" }))
+hl.bind("SUPER + SHIFT + J", hl.dsp.workspace.move({ monitor = "d" }))
 
 local f = io.open("/etc/hostname")
 local host = f and f:read("*l") or ""
@@ -35,7 +39,7 @@ local m = monitors[host]
 if m then
 	-- Sunshine の仮想ディスプレイ(HEADLESS-1)がある間は、それをサブ画面として扱う
 	local headless = "HEADLESS-1"
-	local sub_ws = { 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22 } -- 22: Discord(sub)
+	local sub_ws = { 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 }
 	local function set_sub_rules(mon)
 		for _, i in ipairs(sub_ws) do
 			hl.workspace_rule({ workspace = tostring(i), monitor = mon, default = (i == 11) })
@@ -45,8 +49,7 @@ if m then
 	for i = 1, 10 do
 		hl.workspace_rule({ workspace = tostring(i), monitor = m.main, default = (i == 1) })
 	end
-	-- Discord用
-	hl.workspace_rule({ workspace = "21", monitor = m.main })
+	-- 21 (Discord) はモニター固定なし: Super+Shift+{H,L,J,K} で main/sub どちらへも移せる
 	-- 設定の再読み込み時に HEADLESS-1 があれば、そのままサブ扱いを続ける
 	set_sub_rules(hl.get_monitor(headless) and headless or m.sub)
 
@@ -88,11 +91,9 @@ for i = 1, 10 do
 	hl.bind("SUPER + CTRL + " .. key, hl.dsp.focus({ workspace = i + 10 }))
 	hl.bind("SUPER + CTRL + SHIFT + " .. key, hl.dsp.window.move({ workspace = i + 10 }))
 end
--- Discord: 21 (Super+D, main) / 22 (Super+Ctrl+D, sub)
+-- Discord: 21 (Super+D)
 hl.bind("SUPER + D", hl.dsp.focus({ workspace = 21 }))
 hl.bind("SUPER + SHIFT + D", hl.dsp.window.move({ workspace = 21 }))
-hl.bind("SUPER + CTRL + D", hl.dsp.focus({ workspace = 22 }))
-hl.bind("SUPER + CTRL + SHIFT + D", hl.dsp.window.move({ workspace = 22 }))
 
 -- Sunshine (laptopのみ): 仮想ディスプレイ+配信の ON/OFF
 if host == "laptop" then

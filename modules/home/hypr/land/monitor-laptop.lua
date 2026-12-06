@@ -1,7 +1,7 @@
 hl.monitor({
 	output = "eDP-1",
 	mode = "1920x1200@60",
-	position = "auto",
+	position = "0x0",
 	scale = 1,
 })
 
@@ -16,7 +16,7 @@ hl.monitor({
 hl.monitor({
 	output = "HEADLESS-1",
 	mode = "1770x1230@60",
-	position = "auto-right",
+	position = "auto-left",
 	scale = 1,
 })
 

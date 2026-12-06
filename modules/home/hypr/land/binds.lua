@@ -33,7 +33,7 @@ if f then
 end
 local monitors = {
 	laptop = { main = "eDP-1", sub = "HDMI-A-1" },
-	desktop = { main = "HDMI-A-1", sub = "HDMI-A-2" },
+	desktop = { main = "DP-2", sub = "HDMI-A-1" },
 }
 local m = monitors[host]
 if m then

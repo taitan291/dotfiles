@@ -17,13 +17,20 @@
       ${builtins.readFile ./binds.lua}
       ${builtins.readFile ./layouts.lua}
       ${builtins.readFile ./animetions.lua}
-      ${ if host == "laptop" then ''
-       ${builtins.readFile ./monitor-laptop.lua}
-      ''
-      else if host == "desktop" then ''
-       ${builtins.readFile ./monitor-desktop.lua}
-      ''
-      else ""
+      ${
+        if host == "laptop"
+        then ''
+          ${builtins.readFile ./monitor-laptop.lua}
+        ''
+        else if host == "desktop"
+        then ''
+          ${builtins.readFile ./monitor-desktop.lua}
+        ''
+        else if host == "mac"
+        then ''
+          ${builtins.readFile ./monitor-mac.lua}
+        ''
+        else ""
       }
     '';
   };

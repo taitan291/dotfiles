@@ -1,0 +1,30 @@
+{...}: let
+  system = ../../modules/system;
+in {
+  networking.hostName = "mac";
+
+  imports = [
+    ./hardware-configuration.nix
+
+    (system + "/desktop-nvidia.nix")
+    (system + "/steam.nix")
+
+    (system + "/i18n.nix")
+    (system + "/users.nix")
+    (system + "/fonts.nix")
+    (system + "/boot.nix")
+    (system + "/display.nix")
+    (system + "/audio.nix")
+    (system + "/bluetooth.nix")
+    (system + "/services.nix")
+    (system + "/udev.nix")
+    (system + "/environment.nix")
+    (system + "/nix.nix")
+    (system + "/system.nix")
+    (system + "/nix_ld.nix")
+    (system + "/battery.nix")
+    (system + "/overlays.nix")
+    (system + "/graphics.nix")
+    (system + "/networking.nix")
+  ];
+}

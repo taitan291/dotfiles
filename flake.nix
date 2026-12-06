@@ -133,6 +133,7 @@
         nixosConfigurations = {
           laptop = Host "laptop";
           desktop = Host "desktop";
+					mac = Host "mac";
           wsl = Host "wsl";
         };
         homeModules.nvim = import ./modules/home/nvim/default.nix;

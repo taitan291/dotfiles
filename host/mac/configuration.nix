@@ -6,7 +6,6 @@ in {
   imports = [
     ./hardware-configuration.nix
 
-    (system + "/desktop-nvidia.nix")
     (system + "/steam.nix")
 
     (system + "/i18n.nix")

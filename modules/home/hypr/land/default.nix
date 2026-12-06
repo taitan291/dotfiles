@@ -1,6 +1,7 @@
 {
   pkgs,
   inputs,
+  host,
   ...
 }: {
   wayland.windowManager.hyprland = {
@@ -12,11 +13,18 @@
     portalPackage = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
     extraConfig = ''
       ${builtins.readFile ./settings.lua}
-      ${builtins.readFile ./monitor.lua}
       ${builtins.readFile ./inputs.lua}
       ${builtins.readFile ./binds.lua}
       ${builtins.readFile ./layouts.lua}
       ${builtins.readFile ./animetions.lua}
+      ${ if host == "laptop" then ''
+       ${builtins.readFile ./monitor.lua}
+      ''
+      else if host == "desktiop" then ''
+       ${builtins.readFile ./monitor.lua}
+      ''
+      else ""
+      }
     '';
   };
 }

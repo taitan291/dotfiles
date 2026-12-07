@@ -1,11 +1,13 @@
 {
+  config,
+  lib,
   pkgs,
   inputs,
+  host,
   ...
 }: let
   hyprlandPkgs = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system};
 in {
-  # ログイン画面(greetd + cage + quickshell)は uindows 側のモジュール
   imports = ["${inputs.uindows-themes}/greetd-uindows/module.nix"];
 
   services.xserver = {
@@ -20,29 +22,36 @@ in {
 
   services.libinput.enable = true;
 
-  # ログイン画面。greetd が同じ VT でそのまま Hyprland を起動し、
-  # cage は終了時に最後の画面(カード)を残すので、ログイン時に黒が挟まらない。
-  # キーボード配列は上の xkb 設定が cage に渡される。
   services.uindows-greeter = {
     enable = true;
     user = "taitan";
   };
 
-  # 以前の SDDM 版。戻すときは上の enable を false、下の enable を true にする
+  services.greetd.settings =
+    if host == "mac"
+    then {
+      initial_session = {
+        user = "taitan";
+        command = "${config.programs.hyprland.package}/bin/start-hyprland";
+      };
+    }
+    else {};
+  services.displayManager.autoLogin = {
+    enable = host == "mac";
+    user = "taitan";
+  };
+  services.displayManager.defaultSession =
+    if host == "mac"
+    then "hyprland"
+    else null;
+
   services.displayManager.sddm = {
     enable = false;
-    # ログイン画面を X ではなく Wayland(weston) で動かす。
-    # X サーバーの終了と画面の受け渡しがなくなり、Hyprland へ切り替わる時の黒を減らせる。
-    # キーボード配列は上の xkb 設定がそのまま weston に渡される。
-    # weston で動かない場合(NVIDIA など)は wayland.compositor = "kwin"; を試す
     wayland.enable = true;
     theme = "sddm-uindows-theme";
     package = pkgs.kdePackages.sddm;
   };
 
-  # SDDM から Hyprland へ VT が切り替わる一瞬、テキストコンソールが見える。
-  # その背景(パレット0番)をカードと同じピンクにし、カーソルも消す。
-  # 副作用: Ctrl+Alt+F2 などの TTY もピンク背景・暗い文字になる
   console.colors = [
     "fe9da6" # 0 背景
     "b3202d"

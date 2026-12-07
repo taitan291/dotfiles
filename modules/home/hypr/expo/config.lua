@@ -12,12 +12,12 @@
 -- 		},
 -- 	},
 -- })
-hl.bind("SUPER + TAB", function()
+hl.bind(mainMod .. " + TAB", function()
 	hl.plugin.hyprexpo.expo("toggle")
 end)
 hl.define_submap("hyprexpo", function()
 	-- expo 表示中は submap が hyprexpo に切り替わるので、閉じる用にここでも bind する
-	hl.bind("SUPER + TAB", function()
+	hl.bind(mainMod .. " + TAB", function()
 		hl.plugin.hyprexpo.expo("toggle")
 	end)
 	hl.bind("h", function()

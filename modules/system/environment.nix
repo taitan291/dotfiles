@@ -12,8 +12,6 @@
       gzip
       wl-clipboard
       ripgrep
-      os-prober
-      # bwrap
       usbutils
     ];
   };

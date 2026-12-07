@@ -7,6 +7,8 @@ in {
     ./hardware-configuration.nix
 
     (system + "/steam.nix")
+    (system + "/laptop-sunshine/sunshine.nix")
+    (system + "/laptop-sunshine/sunshine-module.nix")
 
     (system + "/i18n.nix")
     (system + "/users.nix")
@@ -26,4 +28,5 @@ in {
     (system + "/graphics.nix")
     (system + "/networking.nix")
   ];
+  disabledModules = ["services/networking/sunshine.nix"];
 }

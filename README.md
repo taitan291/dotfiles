@@ -93,6 +93,10 @@ laptop を Moonlight 用のサブ画面として配信する。普段は Sunshin
   3. Moonlight 用のポート (TCP 47984 47989 48010 / UDP 47998 47999 48000 48002 48010) を開ける
   4. `systemctl --user start sunshine.service`
 - OFF にすると逆順に戻す (ワークスペースは HDMI-A-1、繋がっていなければ eDP-1 へ)
+- mac でも同じものを使う。mac は eDP-1 が故障しているので HEADLESS-1 を常時メイン画面にし、
+  HDMI などの外部出力はすべて HEADLESS-1 のミラーにする。
+  Hyprland 起動時に `sunshine-toggle auto` が HEADLESS-1 を作り、外部出力が無ければ配信も ON にする
+  (mac では OFF にしても HEADLESS-1 は消さない)
 
 ### 初回のペアリング
 

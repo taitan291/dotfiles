@@ -1,4 +1,9 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  host,
+  lib,
+  ...
+}: {
   programs.nixvim = {
     enable = true;
     defaultEditor = false;
@@ -13,6 +18,7 @@
         svelte = "svelte";
       };
     };
+    extraConfigLua = lib.mkIf (host == "laptop") (builtins.readFile ./self.lua);
   };
 
   imports = [

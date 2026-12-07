@@ -1,6 +1,5 @@
-{pkgs, ...}: {
+{pkgs, Host, ...}: {
   boot.loader = {
-    timeout = 60;
     efi = {
       canTouchEfiVariables = true;
       efiSysMountPoint = "/boot";
@@ -9,9 +8,17 @@
       enable = true;
       efiSupport = true;
       device = "nodev";
+if Host ==! "mac" then''
       useOSProber = true;
+''
       configurationLimit = 5;
     };
+if Host == "mac" then''
+timeout = 1;
+''
+else ''
+    timeout = 60;
+''
   };
   # boot.kernelPackages = pkgs.linuxPackages_latest;
 

@@ -95,8 +95,8 @@ end
 hl.bind("SUPER + D", hl.dsp.focus({ workspace = 21 }))
 hl.bind("SUPER + SHIFT + D", hl.dsp.window.move({ workspace = 21 }))
 
--- Sunshine (laptopのみ): 仮想ディスプレイ+配信の ON/OFF
-if host == "laptop" then
+-- Sunshine (laptop / mac): 仮想ディスプレイ+配信の ON/OFF
+if host == "laptop" or host == "mac" then
 	hl.bind("SUPER + G", hl.dsp.exec_cmd("sunshine-toggle"))
 end
 

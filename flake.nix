@@ -111,7 +111,7 @@
         # ホスト名を受け取って nixosSystem を返すヘルパー関数
         Host = host:
           inputs.nixpkgs.lib.nixosSystem {
-            specialArgs = {inherit inputs;};
+            specialArgs = {inherit inputs host;};
             modules = [
               ./host/${host}/configuration.nix
               inputs.home-manager.nixosModules.home-manager
@@ -133,7 +133,7 @@
         nixosConfigurations = {
           laptop = Host "laptop";
           desktop = Host "desktop";
-					mac = Host "mac";
+          mac = Host "mac";
           wsl = Host "wsl";
         };
         homeModules.nvim = import ./modules/home/nvim/default.nix;

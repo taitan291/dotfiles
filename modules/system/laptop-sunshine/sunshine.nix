@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  host,
   ...
 }: let
   # Sunshine は普段は止めておき、sunshine-toggle (Super+G) で使う時だけ
@@ -43,6 +44,12 @@
     runtimeInputs = with pkgs; [jq libnotify coreutils];
     text = ''
       HEADLESS="${headless}"
+      # mac は HEADLESS-1 を常時メインに使うので消さない
+      KEEP_HEADLESS="${
+        if host == "mac"
+        then "1"
+        else "0"
+      }"
 
       notify() { notify-send -a Sunshine "Sunshine" "$1" || true; }
 
@@ -51,11 +58,16 @@
       }
 
       is_on() {
-        systemctl --user is-active --quiet sunshine.service || has_headless
+        if [ "$KEEP_HEADLESS" = 1 ]; then
+          systemctl --user is-active --quiet sunshine.service
+        else
+          systemctl --user is-active --quiet sunshine.service || has_headless
+        fi
       }
 
       # binds.lua で定義している UindowsSunshineSub を呼ぶ (サブ用WSの割り当て変更と移動)
       hypr_sub() {
+        if [ "$KEEP_HEADLESS" = 1 ]; then return; fi
         local out
         out=$(hyprctl eval "UindowsSunshineSub($1)" 2>&1) || true
         case "$out" in
@@ -64,13 +76,25 @@
         esac
       }
 
+      ensure_headless() {
+        if has_headless; then return 0; fi
+        hyprctl output create headless "$HEADLESS" >/dev/null
+        for _ in $(seq 1 50); do
+          if has_headless; then return 0; fi
+          sleep 0.1
+        done
+        has_headless
+      }
+
       turn_off() {
         systemctl --user stop sunshine.service || true
         systemctl --no-ask-password stop sunshine-firewall.service || true
-        # WSを HDMI-A-1 (無ければ main) へ戻してから仮想ディスプレイを消す
-        hypr_sub false
-        if has_headless; then
-          hyprctl output remove "$HEADLESS" >/dev/null || true
+        if [ "$KEEP_HEADLESS" != 1 ]; then
+          # WSを HDMI-A-1 (無ければ main) へ戻してから仮想ディスプレイを消す
+          hypr_sub false
+          if has_headless; then
+            hyprctl output remove "$HEADLESS" >/dev/null || true
+          fi
         fi
         if [ "''${1:-}" != quiet ]; then notify "OFF"; fi
       }
@@ -78,14 +102,7 @@
       turn_on() {
         # 先にサブ用WSの割り当てを HEADLESS-1 にしておくと、作成時に Hyprland が既存WSを移してくれる
         hypr_sub true
-        if ! has_headless; then
-          hyprctl output create headless "$HEADLESS" >/dev/null
-          for _ in $(seq 1 50); do
-            if has_headless; then break; fi
-            sleep 0.1
-          done
-        fi
-        if ! has_headless; then
+        if ! ensure_headless; then
           hypr_sub false
           notify "仮想ディスプレイ $HEADLESS を作れませんでした"
           exit 1
@@ -99,18 +116,36 @@
           exit 1
         fi
         systemctl --user start sunshine.service
-        notify "ON: $HEADLESS をサブ画面として配信中"
+        notify "ON: $HEADLESS を配信中"
+      }
+
+      only_internal() {
+        hyprctl -j monitors all | jq -e --arg h "$HEADLESS" \
+          'all(.[]; (.name | startswith("eDP-")) or .name == $h or .name == "FALLBACK")' >/dev/null
       }
 
       case "''${1:-toggle}" in
       on) turn_on ;;
+      auto)
+        if [ "$KEEP_HEADLESS" = 1 ]; then
+          if ! ensure_headless; then
+            notify "仮想ディスプレイ $HEADLESS を作れませんでした"
+            exit 1
+          fi
+          # 外部出力は HEADLESS-1 より先に出来ているので、ミラー設定を当て直す
+          hyprctl reload >/dev/null || true
+        fi
+        if only_internal && ! is_on; then
+          turn_on
+        fi
+        ;;
       off) turn_off ;;
       toggle) if is_on; then turn_off; else turn_on; fi ;;
       status)
         if is_on; then echo on; else echo off; fi
         ;;
       *)
-        echo "usage: sunshine-toggle [on|off|toggle|status]" >&2
+        echo "usage: sunshine-toggle [on|off|toggle|status|auto]" >&2
         exit 1
         ;;
       esac

@@ -8,6 +8,7 @@
       "networkmanager"
       "input"
       "video"
+      "dialout"
     ];
     shell = pkgs.zsh;
     home = "/home/taitan";

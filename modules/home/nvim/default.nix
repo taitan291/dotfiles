@@ -18,19 +18,22 @@
         svelte = "svelte";
       };
     };
-    extraConfigLua = lib.mkIf (host == "laptop") (builtins.readFile ./self.lua);
   };
 
-  imports = [
-    ./navigation
-    ./utils
-    ./ui
-    ./lsp
-    ./skk
-    ./copilot
-    ./typst
-    ./options.nix
-    ./completion.nix
-    ./sengoku.nix
-  ];
+  imports =
+    [
+      ./navigation
+      ./utils
+      ./ui
+      ./lsp
+      ./skk
+      ./copilot
+      ./typst
+      ./options.nix
+      ./completion.nix
+      ./sengoku.nix
+    ]
+    ++ lib.optionals (host == "laptop") [
+      ./typolog-test.nix
+    ];
 }

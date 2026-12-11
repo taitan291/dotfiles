@@ -20,5 +20,7 @@
     rskk-wayland
 
     tigervnc
+
+    arduino-ide
   ];
 }

@@ -1,12 +1,8 @@
--- eDP-1 は故障しているので、HEADLESS-1 をメインにして外部出力はすべてミラーする
+-- 仮想ディスプレイは使わず eDP-1 をメインにして、外部出力はすべてミラーする。
+-- 外部出力が無い時は sunshine-toggle auto が eDP-1 をそのまま配信する
 hl.monitor({
 	output = "eDP-1",
-	disabled = true,
-})
-
-hl.monitor({
-	output = "HEADLESS-1",
-	mode = "1770x1230@60",
+	mode = "1920x1200@60",
 	position = "0x0",
 	scale = 1,
 })
@@ -15,7 +11,7 @@ hl.monitor({
 	output = "",
 	mode = "preferred",
 	position = "auto",
-	mirror = "HEADLESS-1",
+	mirror = "eDP-1",
 	scale = 1,
 })
 

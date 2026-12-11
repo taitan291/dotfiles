@@ -1,6 +1,5 @@
 {
   config,
-  lib,
   pkgs,
   ...
 }: {
@@ -126,12 +125,11 @@
       };
     };
   };
-  extraConfigLua = lib.mkMerge [
-    ''
-      ${builtins.readFile ./jk.lua}
-    ''
-  ];
   imports = [
     ./keymaps.nix
+
+    ./unicode
+    ./jk
+    # ./tobira
   ];
 }

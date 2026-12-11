@@ -48,6 +48,10 @@
       url = "github:taitan291/rskk";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    typolog-nvim = {
+      url = "github:taitan291/typolog-nvim";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     uindows-themes = {
       url = "git+ssh://git@github.com/taitan291/UindowsOS-themes.git";
       inputs.nixpkgs.follows = "nixpkgs";

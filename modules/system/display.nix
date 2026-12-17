@@ -16,7 +16,6 @@ in {
     xkb = {
       layout = "jp";
       variant = "106";
-      options = "ctrl:nocaps";
     };
   };
 

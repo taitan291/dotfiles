@@ -36,5 +36,61 @@
       foldenable = true;
     };
     globals.mapleader = " ";
+    keymaps = [
+      {
+        mode = "i";
+        key = "<C-p>";
+        action = "<Up>";
+        options = {
+          desc = "insert modeでの上移動";
+          silent = true;
+        };
+      }
+      {
+        mode = "i";
+        key = "<C-n>";
+        action = "<Down>";
+        options = {
+          desc = "insert modeでの下移動";
+          silent = true;
+        };
+      }
+      {
+        mode = "i";
+        key = "<C-b>";
+        action = "<Left>";
+        options = {
+          desc = "insert modeでの左移動";
+          silent = true;
+        };
+      }
+      {
+        mode = "i";
+        key = "<C-f>";
+        action = "<Right>";
+        options = {
+          desc = "insert modeでの右移動";
+          silent = true;
+        };
+      }
+      {
+        mode = "i";
+        key = "<M-f>";
+        action = "<S-Right>";
+        options = {
+          desc = "insert modeでの単語単位の右移動";
+          silent = true;
+        };
+      }
+      {
+        mode = "i";
+        key = "<M-b>";
+        action = "<S-Left>";
+        options = {
+          desc = "insert modeでの単語単位の右移動";
+          silent = true;
+        };
+      }
+    ];
   };
 }

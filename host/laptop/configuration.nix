@@ -35,6 +35,7 @@ in {
     (system + "/overlays.nix")
     (system + "/graphics.nix")
     (system + "/networking.nix")
+    (system + "/key.nix")
   ];
   disabledModules = ["services/networking/sunshine.nix"];
 }

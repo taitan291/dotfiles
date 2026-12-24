@@ -27,6 +27,9 @@ in {
     ./hardware-configuration.nix
 
     (system + "/server-ssh.nix")
+    (system + "/server-tmux.nix")
+    (system + "/server-tailscale.nix")
+    (system + "/server-cloudflared.nix")
     (system + "/users.nix")
     (system + "/environment.nix")
     (system + "/nix.nix")

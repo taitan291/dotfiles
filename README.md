@@ -9,7 +9,7 @@
 | `laptop` | ノート PC (Intel Xe) | Steam, Sunshine (Moonlight 配信), libfprint のオーバーレイ |
 | `desktop` | デスクトップ | NVIDIA ドライバ, Steam |
 | `wsl` | WSL (NixOS-WSL) | CLI 環境のみ (デスクトップ環境なし) |
-| `server` | サーバー | SSH (公開鍵認証のみ), CLI 環境と Neovim (デスクトップ環境なし) |
+| `server` | サーバー | SSH (公開鍵認証のみ), mosh, tmux, Tailscale, cloudflared, CLI 環境と Neovim (デスクトップ環境なし) |
 
 ## 構成
 
@@ -90,7 +90,25 @@ UEFI + systemd-boot を前提にしている。非公開リポジトリは参照
 2. サーバー実機で `nixos-generate-config --show-hardware-config` を実行し、出力で `host/server/hardware-configuration.nix` を置き換える
    (今あるのは仮のファイル)
 
-パスワードでの SSH ログインはできない。sudo 用のパスワードは、実機で `passwd taitan` を実行して設定する。
+mosh でも接続できる (`mosh taitan@<サーバー>`)。接続元にも mosh が必要で、UDP 60000-61000 を使う。
+tmux も入っていて、`mosh taitan@<サーバー> -- tmux new -A -s main` で前回の画面に戻れる。
+
+外出先からは Tailscale でつなぐ。初回だけサーバーで `sudo tailscale up` を実行してログインする。接続元にも Tailscale が必要。
+
+### Web 公開 (Cloudflare Tunnel)
+
+ドメインとトンネル ID はリポジトリに入れず、サーバーの `/var/lib/cloudflared/.env` で管理する (見本は `host/server/.env_example`)。
+`.env` と認証ファイルを置くまで、トンネルは起動しない。
+
+```sh
+cloudflared tunnel login
+cloudflared tunnel create server   # トンネル ID が表示される
+cloudflared tunnel route dns server <ドメイン>
+sudo install -m 600 ~/.cloudflared/<トンネルID>.json /var/lib/cloudflared/credentials.json
+sudo install -m 600 ~/.config/nixos/host/server/.env_example /var/lib/cloudflared/.env
+sudo -e /var/lib/cloudflared/.env  # ID・ドメイン・公開するアプリの場所を書き換える
+sudo systemctl restart cloudflared-tunnel
+```
 
 ## Sunshine (laptop)
 

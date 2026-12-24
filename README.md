@@ -9,6 +9,7 @@
 | `laptop` | ノート PC (Intel Xe) | Steam, Sunshine (Moonlight 配信), libfprint のオーバーレイ |
 | `desktop` | デスクトップ | NVIDIA ドライバ, Steam |
 | `wsl` | WSL (NixOS-WSL) | CLI 環境のみ (デスクトップ環境なし) |
+| `server` | サーバー | SSH (公開鍵認証のみ), CLI 環境と Neovim (デスクトップ環境なし) |
 
 ## 構成
 
@@ -60,7 +61,7 @@ Neovim の設定は `homeModules.nvim` として flake から公開している�
 ## 使い方
 
 ```sh
-# システムに適用 (<host> は laptop / desktop / wsl)
+# システムに適用 (<host> は laptop / desktop / wsl / server)
 sudo nixos-rebuild switch --flake .#<host>
 
 # 依存の更新
@@ -78,6 +79,18 @@ nix run .#lock     # lock ファイルを生成する
 ```
 
 `uindows-themes` と `assistant-ui` は SSH で取得する非公開リポジトリなので、ビルドには GitHub への SSH 鍵が必要。
+
+## サーバー (server)
+
+UEFI + systemd-boot を前提にしている。非公開リポジトリは参照しないので、GitHub の SSH 鍵が無くてもビルドできる。
+
+初回の導入前に次の 2 つを行い、コミットする (flake は git に追加していないファイルを読まない)。
+
+1. `host/server/configuration.nix` の `authorizedKeys.keys` に、接続元の公開鍵 (`~/.ssh/id_ed25519.pub`) を書く
+2. サーバー実機で `nixos-generate-config --show-hardware-config` を実行し、出力で `host/server/hardware-configuration.nix` を置き換える
+   (今あるのは仮のファイル)
+
+パスワードでの SSH ログインはできない。sudo 用のパスワードは、実機で `passwd taitan` を実行して設定する。
 
 ## Sunshine (laptop)
 

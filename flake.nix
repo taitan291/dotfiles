@@ -139,6 +139,7 @@
           desktop = Host "desktop";
           mac = Host "mac";
           wsl = Host "wsl";
+          server = Host "server";
         };
         homeModules.nvim = import ./modules/home/nvim/default.nix;
       };

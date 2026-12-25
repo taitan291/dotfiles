@@ -12,12 +12,12 @@
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    hyprland = {
-      url = "github:hyprwm/Hyprland";
-    };
+    # nixpkgs の Hyprland に合わせて hyprexpo を自前ビルドする。
+    # Hyprland のバージョンが変わったら hyprexpo の hyprpm.toml の commit_pins を見て rev を合わせる。
+    # 0.57.2 -> d54a70dcb75bd6812dc4609815e57943eafa8f51
     hyprexpo = {
-      url = "github:sandwichfarm/hyprexpo/hyprland-git";
-      inputs.hyprland.follows = "hyprland";
+      url = "github:sandwichfarm/hyprexpo/d54a70dcb75bd6812dc4609815e57943eafa8f51";
+      flake = false;
     };
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";

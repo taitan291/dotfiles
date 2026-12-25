@@ -13,7 +13,7 @@
   imports = [
     ./shot
     ./land
-    ./expo
+    # ./expo
     ./cursor.nix
     ./lock.nix
     ./sounds

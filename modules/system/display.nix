@@ -5,9 +5,7 @@
   inputs,
   host,
   ...
-}: let
-  hyprlandPkgs = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system};
-in {
+}: {
   imports = ["${inputs.uindows-themes}/greetd-uindows/module.nix"];
 
   services.xserver = {
@@ -74,12 +72,9 @@ in {
     sddm-uindows-theme
   ];
 
-  # hyprland.cachix.org のバイナリキャッシュを使うため flake の package を使う
-  # (inputs.hyprland には nixpkgs を follows させないこと。ハッシュが変わりキャッシュに当たらなくなる)
+  # nixpkgs の hyprland / xdph を使う (プラグインとのバージョンずれを防ぐため)
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
-    package = hyprlandPkgs.hyprland;
-    portalPackage = hyprlandPkgs.xdg-desktop-portal-hyprland;
   };
 }

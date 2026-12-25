@@ -1,5 +1,12 @@
-{pkgs, ...}: {
+{inputs, ...}: {
   programs.nixvim = {
-    extraPlugins = [pkgs.typolog-nvim];
+    imports = [inputs.typolog-nvim.nixvimModules.default];
+    plugins.typolog = {
+      enable = true;
+      image.enable = true;
+      settings = {
+        lang = "ja";
+      };
+    };
   };
 }

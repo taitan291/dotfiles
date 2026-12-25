@@ -1,8 +1,12 @@
-{...}: {
+{pkgs, ...}: {
   programs.nixvim = {
     colorschemes.nightfox = {
       enable = true;
       flavor = "nightfox";
+      # TODO: nixpkgs の修正が nixos-unstable に届いたら package ごと削除する
+      package = pkgs.vimPlugins.nightfox-nvim.overrideAttrs {
+        nvimSkipModules = ["nightfox.lib.vim.init"];
+      };
     };
     plugins = {
       web-devicons.enable = true;

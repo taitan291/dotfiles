@@ -1,7 +1,3 @@
-# nixpkgs から brave が削除された (2026-11-03) ため、upstream の deb から自前でパッケージ化する overlay。
-# 定義は削除直前の nixpkgs (pkgs/by-name/br/brave/make-brave.nix) を x86_64-linux 向けに簡略化したもの。
-# 更新時は version と hash を書き換える:
-#   nix store prefetch-file https://github.com/brave/brave-browser/releases/download/v<version>/brave-browser_<version>_amd64.deb
 final: prev: let
   inherit (final) lib;
 in {

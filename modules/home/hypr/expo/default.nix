@@ -4,7 +4,7 @@
   lib,
   ...
 }: let
-  hyprexpo = inputs.hyprexpo.packages.${pkgs.stdenv.hostPlatform.system}.hyprexpo;
+  hyprexpo = pkgs.callPackage "${inputs.hyprexpo}/default.nix" {};
 in {
   wayland.windowManager.hyprland = {
     # home-manager が hl.plugin.load(...) を設定の先頭に出力する

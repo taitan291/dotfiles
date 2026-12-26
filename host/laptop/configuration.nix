@@ -17,6 +17,7 @@ in {
     (system + "/steam.nix")
     (system + "/laptop-sunshine/sunshine.nix")
     (system + "/laptop-sunshine/sunshine-module.nix")
+    (system + "/laptop-remote.nix")
 
     (system + "/i18n.nix")
     (system + "/users.nix")

@@ -1,0 +1,15 @@
+{pkgs, ...}: {
+  # サーバー (host/server) へ接続するためのもの。
+  # programs.mosh は待ち受け用に UDP ポートを開くので使わず、コマンドだけ入れる。
+  environment.systemPackages = [pkgs.mosh];
+
+  # 初回だけ `sudo tailscale up` を実行してログインする
+  services.tailscale.enable = true;
+
+  # サーバー (10.77.0.1) と同じ範囲の固定 IP を、有線の設定 (networking.nix の wired) に追加する。
+  # 普段の IP は DHCP のまま
+  networking.networkmanager.ensureProfiles.profiles.wired.ipv4 = {
+    address1 = "10.77.0.2/24";
+    dhcp-timeout = 2147483647; # DHCP が無くても接続を切らず、固定 IP を残す
+  };
+}

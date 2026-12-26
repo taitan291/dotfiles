@@ -6,7 +6,7 @@
     settings = {
       add_newline = false;
       format = ''
-        $directory $username $git_branch $nix_shell
+        $directory $username$hostname[\]](bold #F067A6) $git_branch $nix_shell
         $character'';
 
       directory = {
@@ -16,8 +16,14 @@
       };
 
       username = {
-        format = "[\\[$user\\]](bold #F067A6)";
+        # 閉じ括弧は上の format 側にある（SSH 中に [user@host] とするため）
+        format = "[\\[$user](bold #F067A6)";
         show_always = true;
+      };
+
+      hostname = {
+        ssh_only = true;
+        format = "[@$hostname](bold yellow)";
       };
 
       git_branch = {

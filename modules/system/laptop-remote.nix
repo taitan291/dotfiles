@@ -12,4 +12,30 @@
     address1 = "10.77.0.2/24";
     dhcp-timeout = 2147483647; # DHCP が無くても接続を切らず、固定 IP を残す
   };
+
+  # ビルドをサーバーに任せる。server は Tailscale の名前で、有線でつながっていれば LAN 内を直接通る。
+  # サーバーに届かないときや空きがないときは、そのまま laptop でビルドする
+  nix = {
+    distributedBuilds = true;
+    buildMachines = [
+      {
+        hostName = "server";
+        protocol = "ssh-ng";
+        sshUser = "taitan";
+        sshKey = "/home/taitan/.ssh/id_ed25519"; # root が使うので、パスフレーズなしの鍵が必要
+        systems = ["x86_64-linux"];
+        maxJobs = 4; # 同時に任せるビルドの数
+        supportedFeatures = ["big-parallel"];
+      }
+    ];
+    # 依存パッケージは laptop から送らず、サーバーがキャッシュから直接取得する
+    settings.builders-use-substitutes = true;
+  };
+
+  # サーバーが止まっているときに待たされないようにする
+  programs.ssh.extraConfig = ''
+    Host server
+      ConnectTimeout 5
+      ServerAliveInterval 15
+  '';
 }

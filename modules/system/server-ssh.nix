@@ -2,7 +2,9 @@
   lib,
   pkgs,
   ...
-}: {
+}: let
+  envFiles = import ./server-env-files.nix;
+in {
   services.openssh = {
     enable = true;
     # 公開鍵認証のみ許可する
@@ -33,14 +35,15 @@
     '';
     serviceConfig = {
       Type = "oneshot";
-      EnvironmentFile = "-/var/lib/cloudflared/.env";
+      EnvironmentFile = map (file: "-${file}") envFiles;
+      User = "taitan"; # .env は taitan が書き換えられるので、root では動かさない
       RuntimeDirectory = "ssh-env-keys";
       RuntimeDirectoryPreserve = true;
     };
   };
   systemd.paths.ssh-env-keys = {
     wantedBy = ["multi-user.target"];
-    pathConfig.PathChanged = "/var/lib/cloudflared/.env";
+    pathConfig.PathChanged = envFiles;
   };
 
   # 回線が切れても続けられる SSH。UDP 60000-61000 も開く (接続元にも mosh が必要)

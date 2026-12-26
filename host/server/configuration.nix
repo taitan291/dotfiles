@@ -2,7 +2,6 @@
   system = ../../modules/system;
 in {
   networking.hostName = "server";
-  networking.networkmanager.enable = true;
   i18n.defaultLocale = "ja_JP.UTF-8";
 
   boot.loader = {
@@ -22,6 +21,7 @@ in {
   imports = [
     ./hardware-configuration.nix
 
+    (system + "/server-network.nix")
     (system + "/server-ssh.nix")
     (system + "/server-tmux.nix")
     (system + "/server-tailscale.nix")

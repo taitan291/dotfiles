@@ -84,16 +84,21 @@ nix run .#lock     # lock ファイルを生成する
 
 UEFI + systemd-boot を前提にしている。非公開リポジトリは参照しないので、GitHub の SSH 鍵が無くてもビルドできる。
 
-公開したくない値はリポジトリに入れず、サーバーの `/var/lib/cloudflared/.env` で管理する (見本は `host/server/.env_example`)。
+公開したくない値は git に入れず、サーバーの `~/.config/nixos/host/server/.env` で管理する (見本は `host/server/.env_example`)。
+リポジトリを別の場所に置く場合は `modules/system/server-env-files.nix` のパスを変える。
 
 SSH は公開鍵認証だけを許可し、鍵は `.env` の `SSH_AUTHORIZED_KEY` に書く。保存すると自動で反映される。
 最初の 1 回は SSH で入れないので、サーバー本体で行う。
 
 ```sh
-sudo install -m 600 ~/.config/nixos/host/server/.env_example /var/lib/cloudflared/.env
-sudo -e /var/lib/cloudflared/.env
+cd ~/.config/nixos/host/server
+cp .env_example .env
+nvim .env
 journalctl -u ssh-env-keys -n 5    # 読み込んだ鍵を確認
 ```
+
+有線の IP は DHCP に加えて `10.77.0.1` を固定で持つ (`modules/system/server-network.nix`)。
+接続元にも `10.77.0.2/24` のような同じ範囲の IP が必要。
 
 mosh でも接続できる (`mosh taitan@<サーバー>`)。接続元にも mosh が必要で、UDP 60000-61000 を使う。
 tmux も入っていて、`mosh taitan@<サーバー> -- tmux new -A -s main` で前回の画面に戻れる。
@@ -109,8 +114,8 @@ cloudflared tunnel login
 cloudflared tunnel create server   # トンネル ID が表示される
 cloudflared tunnel route dns server <ドメイン>
 sudo install -m 600 ~/.cloudflared/<トンネルID>.json /var/lib/cloudflared/credentials.json
-sudo -e /var/lib/cloudflared/.env  # ID・ドメイン・公開するアプリの場所を書き換える
-sudo systemctl restart cloudflared-tunnel
+nvim ~/.config/nixos/host/server/.env  # ID・ドメイン・公開するアプリの場所を書き換える
+systemctl status cloudflared-tunnel
 ```
 
 ## Sunshine (laptop)

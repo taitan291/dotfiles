@@ -18,6 +18,8 @@ in {
     (home + "/emacs")
 
     (home + "/uindows.nix")
+    (home + "/assistant-ui.nix")
+    (home + "/battery-notify.nix")
 
     (home + "/sunshine.nix")
   ];

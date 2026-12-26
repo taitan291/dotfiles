@@ -26,9 +26,13 @@ in {
     (system + "/host/server/tmux.nix")
     (system + "/host/server/tailscale.nix")
     (system + "/host/server/cloudflared.nix")
+    (system + "/host/server/vm/windows_vm.nix")
+    (system + "/host/server/vms/claude.nix")
     (system + "/common/users.nix")
     (system + "/common/environment.nix")
     (system + "/common/nix.nix")
     (system + "/common/system.nix")
+
+    (system + "/host/server/voice-server.nix")
   ];
 }

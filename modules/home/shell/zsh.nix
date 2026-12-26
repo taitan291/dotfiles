@@ -19,7 +19,7 @@ in {
     enableCompletion = true;
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
-
+    defaultKeymap = "viins";
     setOptions = [
       # コマンドの重複の削除、残さない
       "hist_ignore_dups"

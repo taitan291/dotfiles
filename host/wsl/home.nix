@@ -3,5 +3,7 @@
 in {
   imports = [
     (home + "/common.nix")
+    (home + "/nvim")
+    (home + "/assistant-ui.nix")
   ];
 }

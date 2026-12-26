@@ -9,7 +9,7 @@
 | `laptop` | ノート PC (Intel Xe) | Steam, Sunshine (Moonlight 配信), libfprint のオーバーレイ |
 | `desktop` | デスクトップ | NVIDIA ドライバ, Steam |
 | `wsl` | WSL (NixOS-WSL) | CLI 環境のみ (デスクトップ環境なし) |
-| `server` | サーバー | SSH (公開鍵認証のみ), mosh, tmux, Tailscale, cloudflared, CLI 環境と Neovim (デスクトップ環境なし) |
+| `server` | サーバー | SSH (公開鍵認証のみ), mosh, tmux, Tailscale, cloudflared, Claude 用の VM, CLI 環境と Neovim (デスクトップ環境なし) |
 
 ## 構成
 
@@ -113,6 +113,32 @@ cloudflared tunnel route dns server <ドメイン>
 sudo install -m 600 ~/.cloudflared/<トンネルID>.json /var/lib/cloudflared/credentials.json
 nvim ~/.config/nixos/host/server/.env  # ID・ドメイン・公開するアプリの場所を書き換える
 systemctl status cloudflared-tunnel
+```
+
+### Claude 用の VM
+
+Claude Code を隔離した VM (microvm.nix + QEMU) で動かし、Remote Control でスマホやブラウザから使う。
+設定は `modules/system/host/server/vms/`。VM の CPU・メモリ・ディスクは `claude-guest.nix` で変えられる。
+
+- 入っているのは dotfiles のクローンと Claude Code、Git、Nix だけ。サーバーのファイル (`.env`、SSH 鍵など) は共有しない
+- VM からはインターネットにだけつながる。サーバー自身、LAN、Tailscale の先にはつながらない
+- 残るのは `/home` だけで、ほかは VM を起動し直すたびに元に戻る
+- GitHub の認証情報は入れていないので、VM の中の Claude は push できない
+
+VM には、`.env` の `SSH_AUTHORIZED_KEY` に書いた鍵で、サーバーを経由して入る。初回だけ次の準備をする。
+
+```sh
+ssh -J server claude@claude-vm
+cd ~/dotfiles
+claude                  # /login でログインし、終わったら /exit
+claude remote-control   # 確認に y で答え、つながったら Ctrl+C で止める
+```
+
+あとは自動で起動し、止まっても 30 秒後に起動し直す。claude.ai/code の一覧に `claude-vm` と出る。
+
+```sh
+journalctl -u claude-remote-control -f          # VM の中で: Remote Control のログ
+sudo systemctl restart microvm@claude           # サーバーで: VM を起動し直す (.env の鍵を変えたときも)
 ```
 
 ## Sunshine (laptop)

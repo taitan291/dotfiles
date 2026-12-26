@@ -37,6 +37,7 @@ in {
     (system + "/common/graphics.nix")
     (system + "/common/networking.nix")
     (system + "/common/key.nix")
+    (system + "/common/vm.nix")
   ];
   disabledModules = ["services/networking/sunshine.nix"];
 }

@@ -19,6 +19,11 @@
       url = "github:sandwichfarm/hyprexpo/d54a70dcb75bd6812dc4609815e57943eafa8f51";
       flake = false;
     };
+    microvm = {
+      url = "github:microvm-nix/microvm.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.spectrum.follows = "";
+    };
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -58,6 +63,10 @@
     };
     assistant-ui = {
       url = "git+ssh://git@github.com/taitan291/assistant-ui.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    voice-server = {
+      url = "git+ssh://git@github.com/taitan291/voice-server.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

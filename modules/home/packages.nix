@@ -16,7 +16,6 @@
     bitwarden-desktop
     brave
 
-    assistant-ui
     rskk-wayland
 
     tigervnc

@@ -7,6 +7,7 @@
       font-size = 14;
       # テーマ設定 (Ghosttyは標準で多数のテーマを内蔵)
       theme = "Catppuccin Mocha";
+      defaultKeymap = "emacs";
       # ウィンドウ・UI設定
       window-padding-x = 4;
       window-padding-y = 4;

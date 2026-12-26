@@ -48,8 +48,8 @@
       url = "github:taitan291/rskk";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    typolog-nvim = {
-      url = "github:taitan291/typolog-nvim";
+    nvim-habit = {
+      url = "github:taitan291/nvim-habit";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     uindows-themes = {

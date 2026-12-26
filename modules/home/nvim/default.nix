@@ -34,6 +34,6 @@
       ./sengoku.nix
     ]
     ++ lib.optionals (host == "laptop") [
-      ./typolog-test.nix
+      ./nvim-habit-test.nix
     ];
 }

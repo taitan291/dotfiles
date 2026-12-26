@@ -1,7 +1,7 @@
 {inputs, ...}: {
   programs.nixvim = {
-    imports = [inputs.typolog-nvim.nixvimModules.default];
-    plugins.typolog = {
+    imports = [inputs.nvim-habit.nixvimModules.default];
+    plugins.nvimhabit = {
       enable = true;
       image.enable = true;
       settings = {

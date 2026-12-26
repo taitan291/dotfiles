@@ -17,23 +17,20 @@
 flake.nix                  # エントリポイント (flake-parts)
 host/
   <host>/
-    configuration.nix      # NixOS 設定 (modules/nixos とホスト専用モジュールを import)
+    configuration.nix      # NixOS 設定 (modules/system から必要なものを import)
     home.nix               # Home Manager 設定
     hardware-configuration.nix
 modules/
-  nixos/                   # NixOS モジュール
-    default.nix            #   laptop / desktop 共通のモジュール一式
-    desktop-*.nix          #   desktop 専用
-    laptop-*.nix           #   laptop 専用
-    laptop-sunshine/       #   laptop 専用: Sunshine の設定と差し替えモジュール
-    steam.nix, wsl.nix     #   必要なホストだけが import する
+  system/                  # NixOS モジュール
+    common/                #   複数のホストで使うもの (Sunshine は laptop / mac)
+    host/<host>/           #   そのホストだけで使うもの
   home/                    # Home Manager モジュール
     common.nix             #   全ホスト共通 (shell, git, yazi など。wsl はこれだけ)
     path.nix               #   デスクトップ環境向け一式 (laptop / desktop)
     hypr/ nvim/ emacs/ ... #   アプリごとの設定
 ```
 
-ホスト専用のモジュールはファイル名に `desktop-` / `laptop-` を付けて区別している。
+1 台だけで使うモジュールは `modules/system/host/<host>/` に、2 台以上で使うものは `modules/system/common/` に置く。
 
 ## 使用ソフト
 
@@ -85,7 +82,7 @@ nix run .#lock     # lock ファイルを生成する
 UEFI + systemd-boot を前提にしている。非公開リポジトリは参照しないので、GitHub の SSH 鍵が無くてもビルドできる。
 
 公開したくない値は git に入れず、サーバーの `~/.config/nixos/host/server/.env` で管理する (見本は `host/server/.env_example`)。
-リポジトリを別の場所に置く場合は `modules/system/server-env-files.nix` のパスを変える。
+リポジトリを別の場所に置く場合は `modules/system/host/server/env-files.nix` のパスを変える。
 
 SSH は公開鍵認証だけを許可し、鍵は `.env` の `SSH_AUTHORIZED_KEY` に書く。保存すると自動で反映される。
 最初の 1 回は SSH で入れないので、サーバー本体で行う。
@@ -97,7 +94,7 @@ nvim .env
 journalctl -u ssh-env-keys -n 5    # 読み込んだ鍵を確認
 ```
 
-有線の IP は DHCP に加えて `10.77.0.1` を固定で持つ (`modules/system/server-network.nix`)。
+有線の IP は DHCP に加えて `10.77.0.1` を固定で持つ (`modules/system/host/server/network.nix`)。
 接続元にも `10.77.0.2/24` のような同じ範囲の IP が必要。
 
 mosh でも接続できる (`mosh taitan@<サーバー>`)。接続元にも mosh が必要で、UDP 60000-61000 を使う。

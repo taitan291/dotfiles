@@ -3,7 +3,7 @@
   pkgs,
   ...
 }: let
-  envFiles = import ./server-env-files.nix;
+  envFiles = import ./env-files.nix;
   # 認証ファイルは秘密情報なので、リポジトリの外に置く
   credentials = "/var/lib/cloudflared/credentials.json";
 in {

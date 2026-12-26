@@ -3,7 +3,7 @@
   pkgs,
   ...
 }: let
-  envFiles = import ./server-env-files.nix;
+  envFiles = import ./env-files.nix;
 in {
   services.openssh = {
     enable = true;

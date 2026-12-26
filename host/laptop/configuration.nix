@@ -8,35 +8,35 @@ in {
   ];
 
   nixpkgs.overlays = [
-    (import ../../modules/system/laptop-overlays.nix)
+    (import ../../modules/system/host/laptop/overlays.nix)
   ];
 
   imports = [
     ./hardware-configuration.nix
 
-    (system + "/steam.nix")
-    (system + "/laptop-sunshine/sunshine.nix")
-    (system + "/laptop-sunshine/sunshine-module.nix")
-    (system + "/laptop-remote.nix")
+    (system + "/common/steam.nix")
+    (system + "/common/sunshine/sunshine.nix")
+    (system + "/common/sunshine/sunshine-module.nix")
+    (system + "/host/laptop/remote.nix")
 
-    (system + "/i18n.nix")
-    (system + "/users.nix")
-    (system + "/fonts.nix")
-    (system + "/boot.nix")
-    (system + "/display.nix")
-    (system + "/audio.nix")
-    (system + "/bluetooth.nix")
-    (system + "/services.nix")
-    (system + "/udev.nix")
-    (system + "/environment.nix")
-    (system + "/nix.nix")
-    (system + "/system.nix")
-    (system + "/nix_ld.nix")
-    (system + "/battery.nix")
-    (system + "/overlays.nix")
-    (system + "/graphics.nix")
-    (system + "/networking.nix")
-    (system + "/key.nix")
+    (system + "/common/i18n.nix")
+    (system + "/common/users.nix")
+    (system + "/common/fonts.nix")
+    (system + "/common/boot.nix")
+    (system + "/common/display.nix")
+    (system + "/common/audio.nix")
+    (system + "/common/bluetooth.nix")
+    (system + "/common/services.nix")
+    (system + "/common/udev.nix")
+    (system + "/common/environment.nix")
+    (system + "/common/nix.nix")
+    (system + "/common/system.nix")
+    (system + "/common/nix_ld.nix")
+    (system + "/common/battery.nix")
+    (system + "/common/overlays.nix")
+    (system + "/common/graphics.nix")
+    (system + "/common/networking.nix")
+    (system + "/common/key.nix")
   ];
   disabledModules = ["services/networking/sunshine.nix"];
 }

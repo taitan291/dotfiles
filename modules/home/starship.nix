@@ -14,17 +14,17 @@
         truncation_length = 5;
         truncate_to_repo = false;
       };
-      username = {
-        format = "[\\[$user@](bold #F067A6)";
-        show_always = true;
-      };
-      hostname = {
-        format = "[$hostname\\]](bold #F067A6)";
-        ssh_only = false;
-      };
       git_branch = {
         format = "[\\(($branch)\\)](bold #65BBE9)";
         only_attached = false;
+      };
+      username = {
+        format = "[\\[$user\\]](bold #F067A6)";
+        show_always = true;
+      };
+      hostname = {
+        format = "[@$hostname](bold yellow)";
+        ssh_only = true;
       };
 
       character = {

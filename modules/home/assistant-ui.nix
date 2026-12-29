@@ -3,7 +3,7 @@
 
   services.assistant-ui = {
     enable = true;
-    autoStart = true;
+    # autoStart = true;
   };
   services.assistant-ui.voiceServer = {
     url = "http://server:8090";

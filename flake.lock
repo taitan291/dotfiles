@@ -10,11 +10,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1798546581,
-        "narHash": "sha256-Ne+9rM+n7/BocwxIp1VLkFPYZLA/RFAesPdQ6Vu6AfY=",
+        "lastModified": 1798608766,
+        "narHash": "sha256-2tlvGh+/O4cnj/Di+tjP8NJGC1/+dMQc/RYoKYzYxcg=",
         "ref": "refs/heads/main",
-        "rev": "4d58fcb6df17219c42f2117943b99e37af3ceb1b",
-        "revCount": 57,
+        "rev": "562e4bb9c6a358a81f5cf5ec6f888e7c5cdc1f2d",
+        "revCount": 70,
         "type": "git",
         "url": "ssh://git@github.com/taitan291/assistant-ui.git"
       },
@@ -49,11 +49,11 @@
         "nixpkgs-stable": "nixpkgs-stable"
       },
       "locked": {
-        "lastModified": 1798563386,
-        "narHash": "sha256-0NUC9n8Oj0yaYyabr0HynEitTsJxquvUWk6gJB2CtrQ=",
+        "lastModified": 1798606970,
+        "narHash": "sha256-uORM87lG8/EIUnvrCJICVqayW6fLPv71yfdGtTNGRL4=",
         "owner": "nix-community",
         "repo": "emacs-overlay",
-        "rev": "89a5a90091912998f1c9f63cefd6c093e4a222e4",
+        "rev": "c4c084a3d02ca966b5b3ecf52fdfd3afe9405d05",
         "type": "github"
       },
       "original": {
@@ -478,11 +478,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798573129,
-        "narHash": "sha256-+akzL40jdH0rJhOE1eeWabsnyaHXvb7yHxktn0v2xb4=",
+        "lastModified": 1798600324,
+        "narHash": "sha256-vrKkGYfUm3oPQJMbPNaSaJgMY5vc8FnmfkAmEY7L2Bc=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "20766afc95ef131102f8711d0f8f3b36afcb716d",
+        "rev": "8f0de8fd48aba2406b21f8b00e989374415726c8",
         "type": "github"
       },
       "original": {
@@ -733,11 +733,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1798582281,
-        "narHash": "sha256-W1BBAE8pHMBGuN9aSOJRT/OiG8EvNuOO/vLfD5+uppY=",
+        "lastModified": 1798608866,
+        "narHash": "sha256-07y8PGbPCFKYuc7s0P5vgC2KkWYKLq1au9u5rvTbi3Q=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "132502b2e31a175fc1077346760891bfaefdc95a",
+        "rev": "de07196926b89f32525231d306ac1a2e790b4c54",
         "type": "github"
       },
       "original": {
@@ -920,11 +920,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796678579,
-        "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
+        "lastModified": 1798583734,
+        "narHash": "sha256-/fq1kkwCDiBaVTppsQ7Ql3ksjweIrF8PG2Phs+OlS7c=",
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
+        "rev": "92832c14a6cf82a569141f2b3399acf114c16d33",
         "type": "github"
       },
       "original": {
@@ -1003,11 +1003,11 @@
         "treefmt-nix": "treefmt-nix_5"
       },
       "locked": {
-        "lastModified": 1796094781,
-        "narHash": "sha256-HPJhnOLlFB718VYctcy9PJmTRYxydvM0fUH0IQa3sD0=",
+        "lastModified": 1798608966,
+        "narHash": "sha256-zoclzeSDkf/89n21Z8Wwmmpgnhk48UiWN5Jk6Eg/29Q=",
         "ref": "refs/heads/main",
-        "rev": "4a2d055832136e57b9484dcc542eff74a9bd3277",
-        "revCount": 45,
+        "rev": "e2c7ddd7e03be228f26a3221c3960be0521c8a45",
+        "revCount": 46,
         "type": "git",
         "url": "ssh://git@github.com/taitan291/UindowsOS-themes.git"
       },
